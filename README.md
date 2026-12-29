@@ -11,7 +11,7 @@ each with its own size, position, outline color, and fluorescent
 
 Clock hands follow the local system time, while the clock layout
 is periodically randomized to create an ever-changing display.
-
+![dashModeClock Screenshot](images/dashModeClock.png)
 FEATURES
 --------
 
