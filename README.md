@@ -1,7 +1,7 @@
 # dashModeClock
 
 A standalone X11 analog clock screensaver inspired by the
-classic "xlockmore -mode clock" which can be integrated with XScreensaver.
+classic "xlockmore -mode clock" which can be integrated with XScreenSaver.
 
 ### Copyright (c) 2026 Mahmood Shakir Qasmi
 
