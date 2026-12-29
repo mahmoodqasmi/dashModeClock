@@ -85,11 +85,57 @@ Clock hands:
     Fluorescent Yellow, Green, Magenta, Cyan,
     Orange, and Pink.
 
+XSCREENSAVER INTEGRATION
+-----------------------
+
+dashModeClock can be used as an external screensaver hack
+with xscreensaver.
+
+The program supports the XSCREENSAVER_WINDOW environment
+variable, allowing it to draw directly into a window
+created and managed by xscreensaver.
+
+1. Build dashmodeclock:
+
+       make
+
+2. Copy the executable to a suitable location:
+
+       sudo cp dashmodeclock /usr/local/bin/
+
+3. Edit your ~/.xscreensaver configuration file.
+
+   Add dashModeClock to the programs list (use lower case for the filename):
+
+       programs:                                                                     \
+           "dashModeClock"  /usr/local/bin/dashmodeclock \n\
+
+4. Restart xscreensaver or reload its configuration.
+
+5. Open the XScreenSaver Settings dialog and select
+   "Dash Mode Clock" from the available screensavers.
+
+STANDALONE MODE
+---------------
+
+dashModeClock can also be launched directly from a terminal:
+
+       ./dashmodeclock
+
+When XSCREENSAVER_WINDOW is present, dashModeClock uses
+the window supplied by xscreensaver.
+
+When running independently, it creates and manages its
+own X11 window.
+
+This allows the same executable to work both as a
+standalone application and as an xscreensaver hack.
+
 PROJECT BACKGROUND
 ------------------
 
 Inspired by the classic clock mode found in xlockmore,
-dashmodeclock is an independent implementation using
+dashModeClock is an independent implementation using
 straightforward C and Xlib.
 
 The goal is to keep things simple:
