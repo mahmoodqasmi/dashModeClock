@@ -58,7 +58,7 @@ unsigned long fluorescentColors[] = {
 };
 
 // Function to get a random fluorescent color
-unsigned long getRandomFluorescentColor() {
+unsigned long getRandomFluorescentColor(void) {
     int randomIndex = rand() % (sizeof(fluorescentColors) / sizeof(fluorescentColors[0]));
     return fluorescentColors[randomIndex];
 }
@@ -170,7 +170,7 @@ void setupClocks(Clock clocks[], int *clockCount, XColor colors[], int maxClocks
     }
 }
 
-int main() {
+int main(void) {
     Display *display;
     Window win;
     int screen;

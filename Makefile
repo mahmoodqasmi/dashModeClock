@@ -5,17 +5,14 @@ LDLIBS = -lX11 -lm
 TARGET = dashmodeclock
 SOURCE = dashmodeclock.c
 
-UNAME_S := $(shell uname -s)
-
-ifeq ($(UNAME_S),FreeBSD)
-    CFLAGS += -I/usr/local/include
-    LDFLAGS += -L/usr/local/lib
-endif
-
-all: $(TARGET)
-
 $(TARGET): $(SOURCE)
-	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
+	@case `uname -s` in \
+		FreeBSD) \
+			EXTRA_CFLAGS="-I/usr/local/include"; \
+			EXTRA_LDFLAGS="-L/usr/local/lib"; \
+			;; \
+	esac; \
+	$(CC) $(CFLAGS) $$EXTRA_CFLAGS $(LDFLAGS) $$EXTRA_LDFLAGS -o $@ $(SOURCE) $(LDLIBS)
 
 clean:
 	rm -f $(TARGET)
